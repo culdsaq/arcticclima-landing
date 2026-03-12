@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArcticClima – Instalación de Aire Acondicionado</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            arctic: {
+              50:  '#f0f7ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              500: '#3b82f6',
+              600: '#1d4ed8',
+              700: '#1e3a8a',
+              800: '#172554',
+              900: '#0f172a',
+            },
+            ember: {
+              400: '#fb923c',
+              500: '#f97316',
+              600: '#ea580c',
+            }
+          },
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            body:    ['DM Sans', 'sans-serif'],
+          },
+          animation: {
+            'fade-up':   'fadeUp 0.7s ease both',
+            'fade-in':   'fadeIn 0.6s ease both',
+            'pulse-slow':'pulse 3s cubic-bezier(0.4,0,0.6,1) infinite',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%':   { opacity: '0', transform: 'translateY(28px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            fadeIn: {
+              '0%':   { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { font-family: 'DM Sans', sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Syne', sans-serif; }
+
+    /* Mesh gradient background */
+    .hero-bg {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 45%, #1d4ed8 75%, #172554 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(59,130,246,0.25) 0%, transparent 70%),
+                  radial-gradient(ellipse 50% 40% at 10% 80%, rgba(249,115,22,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* Animated grid lines */
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+
+    /* Floating snowflake blobs */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.15;
+      animation: drift 8s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 320px; height: 320px; background: #3b82f6; top: -80px; right: -60px; animation-delay: 0s; }
+    .blob-2 { width: 200px; height: 200px; background: #60a5fa; bottom: 40px; left: -60px; animation-delay: -3s; }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(20px, 30px) scale(1.08); }
+    }
+
+    /* CTA pulse ring */
+    .cta-ring::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 9999px;
+      background: rgba(249,115,22,0.3);
+      animation: ring-pulse 2s ease-in-out infinite;
+    }
+    @keyframes ring-pulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50%       { transform: scale(1.08); opacity: 0; }
+    }
+
+    /* Staggered animation delays */
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-500 { animation-delay: 0.5s; }
+
+    /* Service card hover */
+    .service-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(29,78,216,0.15);
+    }
+
+    /* Divider wave */
+    .wave-divider { display: block; width: 100%; overflow: hidden; line-height: 0; }
+    .wave-divider svg { display: block; }
+
+    /* Testimonial card */
+    .testimonial-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
+      border: 1px solid rgba(59,130,246,0.12);
+    }
+
+    /* Number stat */
+    .stat-number {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      background: linear-gradient(135deg, #f97316, #fb923c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Scroll reveal helper */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+
+<body class="bg-white text-arctic-900 antialiased">
+
+  <!-- ─── NAVBAR ─────────────────────────────────────────────────── -->
+  <header class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-arctic-100 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 font-display font-800 text-arctic-800 text-xl tracking-tight">
+        <span class="text-2xl">❄️</span> ArcticClima
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-arctic-600">
+        <a href="#servicios" class="hover:text-arctic-800 transition-colors">Servicios</a>
+        <a href="#nosotros" class="hover:text-arctic-800 transition-colors">Nosotros</a>
+        <a href="#testimonios" class="hover:text-arctic-800 transition-colors">Testimonios</a>
+        <a href="#contacto" class="hover:text-arctic-800 transition-colors">Contacto</a>
+      </nav>
+      <a href="tel:+541100000000" class="relative inline-flex items-center gap-2 bg-ember-500 hover:bg-ember-600 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors shadow-md">
+        <i data-lucide="phone" class="w-4 h-4"></i>
+        Llamar ahora
+      </a>
+    </div>
+  </header>
+
+  <!-- ─── HERO ──────────────────────────────────────────────────── -->
+  <section class="hero-bg min-h-screen flex items-center pt-16">
+    <div class="grid-overlay"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 py-20 md:py-28 text-white">
+      <div class="max-w-2xl">
+        <span class="animate-fade-in inline-flex items-center gap-2 text-arctic-200 text-xs font-semibold uppercase tracking-widest mb-6 border border-arctic-600 rounded-full px-4 py-1.5 bg-white/5 backdrop-blur-sm">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-slow"></span>
+          Servicio disponible hoy mismo
+        </span>
+
+        <h1 class="animate-fade-up font-display text-4xl sm:text-5xl md:text-6xl font-extrabold leading-[1.1] mb-6">
+          Tu confort, <br/>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-arctic-200 to-blue-300">instalado con</span><br/>
+          <span class="text-ember-400">precisión.</span>
+        </h1>
+
+        <p class="animate-fade-up delay-200 text-arctic-200 text-lg md:text-xl leading-relaxed mb-10 max-w-xl">
+          Instalamos, mantenemos y reparamos aires acondicionados en todo el área metropolitana. Técnicos certificados, garantía real y presupuesto sin cargo.
+        </p>
+
+        <div class="animate-fade-up delay-300 flex flex-col sm:flex-row gap-4">
+          <a href="#contacto" class="cta-ring relative inline-flex items-center justify-center gap-2.5 bg-ember-500 hover:bg-ember-600 text-white font-display font-bold text-base px-8 py-4 rounded-full transition-colors shadow-xl">
+            <i data-lucide="zap" class="w-5 h-5"></i>
+            Pedí tu presupuesto gratis
+          </a>
+          <a href="#servicios" class="inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white font-semibold text-base px-8 py-4 rounded-full border border-white/20 transition-colors">
+            <i data-lucide="layers" class="w-5 h-5"></i>
+            Ver servicios
+          </a>
+        </div>
+
+        <!-- Trust badges -->
+        <div class="animate-fade-up delay-500 mt-12 flex flex-wrap gap-6 text-arctic-300 text-sm">
+          <div class="flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i> Garantía 12 meses
+          </div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="clock" class="w-4 h-4 text-arctic-300"></i> Respuesta en 24 hs
+          </div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="badge-check" class="w-4 h-4 text-arctic-300"></i> Técnicos certificados
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wave bottom -->
+    <div class="wave-divider absolute bottom-0 left-0 w-full">
+      <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:60px">
+        <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#ffffff"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ─── STATS ─────────────────────────────────────────────────── -->
+  <section class="bg-white py-12 border-b border-arctic-100">
+    <div class="max-w-5xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-6 text-center reveal">
+      <div>
+        <p class="stat-number text-4xl md:text-5xl">+800</p>
+        <p class="text-arctic-500 text-sm mt-1 font-medium">Instalaciones</p>
+      </div>
+      <div>
+        <p class="stat-number text-4xl md:text-5xl">12</p>
+        <p class="text-arctic-500 text-sm mt-1 font-medium">Años de experiencia</p>
+      </div>
+      <div>
+        <p class="stat-number text-4xl md:text-5xl">98%</p>
+        <p class="text-arctic-500 text-sm mt-1 font-medium">Clientes satisfechos</p>
+      </div>
+      <div>
+        <p class="stat-number text-4xl md:text-5xl">24h</p>
+        <p class="text-arctic-500 text-sm mt-1 font-medium">Tiempo de respuesta</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SERVICIOS ─────────────────────────────────────────────── -->
+  <section id="servicios" class="bg-arctic-50 py-20 md:py-28">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-14 reveal">
+        <span class="text-ember-500 text-xs font-bold uppercase tracking-widest">Lo que hacemos</span>
+        <h2 class="font-display text-3xl md:text-4xl font-extrabold text-arctic-900 mt-2">Nuestros Servicios</h2>
+        <p class="text-arctic-500 mt-3 max-w-xl mx-auto">Soluciones completas para que tu hogar o negocio esté siempre a la temperatura perfecta.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Card 1 -->
+        <div class="service-card bg-white rounded-2xl p-7 shadow-sm border border-arctic-100 reveal">
+          <div class="w-12 h-12 rounded-xl bg-arctic-100 flex items-center justify-center mb-5">
+            <i data-lucide="wrench" class="w-6 h-6 text-arctic-600"></i>
+          </div>
+          <h3 class="font-display font-bold text-arctic-900 text-lg mb-2">Instalación Split</h3>
+          <p class="text-arctic-500 text-sm leading-relaxed">Instalamos equipos split de cualquier marca y capacidad. Trabajo prolijo, cañería embutida o vista, con toda la garantía.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="service-card bg-white rounded-2xl p-7 shadow-sm border border-arctic-100 reveal">
+          <div class="w-12 h-12 rounded-xl bg-ember-50 flex items-center justify-center mb-5">
+            <i data-lucide="thermometer" class="w-6 h-6 text-ember-500"></i>
+          </div>
+          <h3 class="font-display font-bold text-arctic-900 text-lg mb-2">Mantenimiento</h3>
+          <p class="text-arctic-500 text-sm leading-relaxed">Limpieza profunda de filtros y evaporador, carga de gas, revisión eléctrica. Tu equipo como nuevo y con máxima eficiencia.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="service-card bg-white rounded-2xl p-7 shadow-sm border border-arctic-100 reveal">
+          <div class="w-12 h-12 rounded-xl bg-arctic-100 flex items-center justify-center mb-5">
+            <i data-lucide="settings" class="w-6 h-6 text-arctic-600"></i>
+          </div>
+          <h3 class="font-display font-bold text-arctic-900 text-lg mb-2">Reparaciones</h3>
+          <p class="text-arctic-500 text-sm leading-relaxed">Diagnóstico preciso y reparación de fallas en cualquier equipo. Presupuesto sin cargo y repuestos originales con garantía.</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="service-card bg-white rounded-2xl p-7 shadow-sm border border-arctic-100 reveal">
+          <div class="w-12 h-12 rounded-xl bg-arctic-100 flex items-center justify-center mb-5">
+            <i data-lucide="building-2" class="w-6 h-6 text-arctic-600"></i>
+          </div>
+          <h3 class="font-display font-bold text-arctic-900 text-lg mb-2">Proyectos Comerciales</h3>
+          <p class="text-arctic-500 text-sm leading-relaxed">Diseño y ejecución de sistemas centrales para oficinas, locales y galpones. Asesoramiento personalizado desde el primer día.</p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="service-card bg-white rounded-2xl p-7 shadow-sm border border-arctic-100 reveal">
+          <div class="w-12 h-12 rounded-xl bg-emerald-50 flex items-center justify-center mb-5">
+            <i data-lucide="leaf" class="w-6 h-6 text-emerald-500"></i>
+          </div>
+          <h3 class="font-display font-bold text-arctic-900 text-lg mb-2">Equipos Eco-eficientes</h3>
+          <p class="text-arctic-500 text-sm leading-relaxed">Asesoramiento en tecnología Inverter y equipos con bajo consumo energético para reducir tu factura de luz.</p>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="service-card bg-gradient-to-br from-arctic-700 to-arctic-900 rounded-2xl p-7 shadow-sm border border-arctic-800 reveal text-white">
+          <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center mb-5">
+            <i data-lucide="headset" class="w-6 h-6 text-white"></i>
+          </div>
+          <h3 class="font-display font-bold text-white text-lg mb-2">Soporte 24/7</h3>
+          <p class="text-arctic-200 text-sm leading-relaxed">Emergencias sin horario. Nuestro equipo está disponible todos los días del año para ayudarte cuando más nos necesitás.</p>
+          <a href="tel:+541100000000" class="mt-5 inline-flex items-center gap-2 text-ember-400 text-sm font-semibold hover:text-ember-300 transition-colors">
+            Llamar ahora <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── POR QUÉ ELEGIRNOS ──────────────────────────────────────── -->
+  <section id="nosotros" class="bg-white py-20 md:py-28">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid md:grid-cols-2 gap-14 items-center">
+        <!-- Left: Visual panel -->
+        <div class="reveal">
+          <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-arctic-800 to-arctic-900 p-10 shadow-2xl">
+            <div class="absolute top-0 right-0 w-48 h-48 rounded-full bg-blue-500/10 -translate-y-1/4 translate-x-1/4"></div>
+            <div class="absolute bottom-0 left-0 w-32 h-32 rounded-full bg-ember-500/10 translate-y-1/4 -translate-x-1/4"></div>
+            <div class="relative grid grid-cols-2 gap-4">
+              <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/10">
+                <i data-lucide="shield-check" class="w-7 h-7 text-emerald-400 mb-3"></i>
+                <p class="text-white font-display font-bold">Garantía real</p>
+                <p class="text-arctic-300 text-xs mt-1">12 meses en mano de obra</p>
+              </div>
+              <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/10">
+                <i data-lucide="star" class="w-7 h-7 text-ember-400 mb-3"></i>
+                <p class="text-white font-display font-bold">Top rated</p>
+                <p class="text-arctic-300 text-xs mt-1">4.9/5 en Google</p>
+              </div>
+              <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/10">
+                <i data-lucide="users" class="w-7 h-7 text-arctic-300 mb-3"></i>
+                <p class="text-white font-display font-bold">+800 clientes</p>
+                <p class="text-arctic-300 text-xs mt-1">En todo el AMBA</p>
+              </div>
+              <div class="bg-ember-500/20 backdrop-blur-sm rounded-2xl p-5 border border-ember-400/20">
+                <i data-lucide="clock" class="w-7 h-7 text-ember-400 mb-3"></i>
+                <p class="text-white font-display font-bold">Puntualidad</p>
+                <p class="text-arctic-300 text-xs mt-1">Llegamos a tiempo, siempre</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Text -->
+        <div class="reveal">
+          <span class="text-ember-500 text-xs font-bold uppercase tracking-widest">¿Por qué elegirnos?</span>
+          <h2 class="font-display text-3xl md:text-4xl font-extrabold text-arctic-900 mt-2 mb-5">Más de 12 años haciendo el frío (y el calor) perfectos.</h2>
+          <p class="text-arctic-500 leading-relaxed mb-7">Somos un equipo de técnicos certificados con más de una década instalando y manteniendo sistemas de climatización. Trabajamos con todas las marcas, cumplimos los tiempos y dejamos el lugar impecable.</p>
+
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-arctic-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-arctic-700"></i>
+              </span>
+              <span class="text-arctic-600">Presupuesto gratuito y sin compromiso en menos de 24 hs</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-arctic-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-arctic-700"></i>
+              </span>
+              <span class="text-arctic-600">Materiales de primera calidad con garantía del fabricante</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-arctic-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-arctic-700"></i>
+              </span>
+              <span class="text-arctic-600">Trabajo prolijo, sin demolición innecesaria y lugar limpio al terminar</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-arctic-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-arctic-700"></i>
+              </span>
+              <span class="text-arctic-600">Financiación disponible en hasta 12 cuotas sin interés</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TESTIMONIOS ───────────────────────────────────────────── -->
+  <section id="testimonios" class="bg-arctic-50 py-20 md:py-28">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-14 reveal">
+        <span class="text-ember-500 text-xs font-bold uppercase tracking-widest">Lo que dicen nuestros clientes</span>
+        <h2 class="font-display text-3xl md:text-4xl font-extrabold text-arctic-900 mt-2">Testimonios reales</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <div class="testimonial-card rounded-2xl p-6 shadow-sm reveal">
+          <div class="flex gap-1 mb-4">
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+          </div>
+          <p class="text-arctic-600 text-sm leading-relaxed mb-5">"Vinieron puntual, instalaron el split en dos horas y dejaron todo impecable. El precio fue exactamente el del presupuesto. Cien por ciento recomendados."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-arctic-200 flex items-center justify-center text-arctic-700 font-bold text-sm">MR</div>
+            <div>
+              <p class="font-semibold text-arctic-900 text-sm">Marcela R.</p>
+              <p class="text-arctic-400 text-xs">Belgrano, CABA</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card rounded-2xl p-6 shadow-sm reveal">
+          <div class="flex gap-1 mb-4">
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+          </div>
+          <p class="text-arctic-600 text-sm leading-relaxed mb-5">"Llamé a la mañana y a la tarde ya tenían turno. Repararon el equipo en menos de una hora. Profesionales de verdad, volvería a llamarlos sin dudar."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-ember-100 flex items-center justify-center text-ember-700 font-bold text-sm">JL</div>
+            <div>
+              <p class="font-semibold text-arctic-900 text-sm">Jorge L.</p>
+              <p class="text-arctic-400 text-xs">San Isidro, GBA Norte</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card rounded-2xl p-6 shadow-sm reveal">
+          <div class="flex gap-1 mb-4">
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+          </div>
+          <p class="text-arctic-600 text-sm leading-relaxed mb-5">"Instalamos 5 equipos en nuestra oficina. Llegaron con todo el equipo y lo hicieron en un día. El trato fue excelente y el precio muy competitivo."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-arctic-700 flex items-center justify-center text-white font-bold text-sm">AC</div>
+            <div>
+              <p class="font-semibold text-arctic-900 text-sm">Ana C.</p>
+              <p class="text-arctic-400 text-xs">Palermo, CABA</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACTO / CTA ─────────────────────────────────────────── -->
+  <section id="contacto" class="hero-bg py-20 md:py-28 relative overflow-hidden">
+    <div class="grid-overlay"></div>
+    <div class="blob blob-1" style="opacity:0.1"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+
+        <!-- Left: Contact info -->
+        <div class="text-white reveal">
+          <span class="text-arctic-200 text-xs font-bold uppercase tracking-widest">Contacto</span>
+          <h2 class="font-display text-3xl md:text-4xl font-extrabold mt-2 mb-5">Pedí tu presupuesto<br/><span class="text-ember-400">sin cargo hoy.</span></h2>
+          <p class="text-arctic-200 leading-relaxed mb-10">Completá el formulario o contactanos directamente. Respondemos en menos de 2 horas en horario comercial.</p>
+
+          <div class="space-y-5">
+            <a href="tel:+541100000000" class="flex items-center gap-4 group">
+              <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center group-hover:bg-ember-500 transition-colors">
+                <i data-lucide="phone" class="w-5 h-5 text-white"></i>
+              </div>
+              <div>
+                <p class="text-arctic-300 text-xs">Teléfono / WhatsApp</p>
+                <p class="text-white font-semibold">+54 11 0000-0000</p>
+              </div>
+            </a>
+            <a href="mailto:hola@arcticclima.com" class="flex items-center gap-4 group">
+              <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center group-hover:bg-ember-500 transition-colors">
+                <i data-lucide="mail" class="w-5 h-5 text-white"></i>
+              </div>
+              <div>
+                <p class="text-arctic-300 text-xs">Email</p>
+                <p class="text-white font-semibold">hola@arcticclima.com</p>
+              </div>
+            </a>
+            <div class="flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center">
+                <i data-lucide="map-pin" class="w-5 h-5 text-white"></i>
+              </div>
+              <div>
+                <p class="text-arctic-300 text-xs">Zona de cobertura</p>
+                <p class="text-white font-semibold">CABA y Gran Buenos Aires</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Form -->
+        <div class="bg-white rounded-3xl p-8 shadow-2xl reveal">
+          <h3 class="font-display font-bold text-arctic-900 text-xl mb-6">Solicitar presupuesto</h3>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block text-arctic-600 text-sm font-medium mb-1.5">Nombre completo</label>
+              <input type="text" placeholder="Tu nombre" class="w-full border border-arctic-200 rounded-xl px-4 py-3 text-arctic-900 text-sm focus:outline-none focus:ring-2 focus:ring-arctic-500 focus:border-transparent transition-all placeholder-arctic-300" />
+            </div>
+            <div>
+              <label class="block text-arctic-600 text-sm font-medium mb-1.5">Teléfono / WhatsApp</label>
+              <input type="tel" placeholder="+54 11..." class="w-full border border-arctic-200 rounded-xl px-4 py-3 text-arctic-900 text-sm focus:outline-none focus:ring-2 focus:ring-arctic-500 focus:border-transparent transition-all placeholder-arctic-300" />
+            </div>
+            <div>
+              <label class="block text-arctic-600 text-sm font-medium mb-1.5">Servicio requerido</label>
+              <select class="w-full border border-arctic-200 rounded-xl px-4 py-3 text-arctic-900 text-sm focus:outline-none focus:ring-2 focus:ring-arctic-500 focus:border-transparent transition-all bg-white">
+                <option value="">Seleccioná una opción</option>
+                <option>Instalación de split</option>
+                <option>Mantenimiento</option>
+                <option>Reparación</option>
+                <option>Proyecto comercial</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-arctic-600 text-sm font-medium mb-1.5">Mensaje (opcional)</label>
+              <textarea rows="3" placeholder="Contanos más sobre lo que necesitás..." class="w-full border border-arctic-200 rounded-xl px-4 py-3 text-arctic-900 text-sm focus:outline-none focus:ring-2 focus:ring-arctic-500 focus:border-transparent transition-all placeholder-arctic-300 resize-none"></textarea>
+            </div>
+            <button type="button" class="w-full bg-ember-500 hover:bg-ember-600 text-white font-display font-bold py-4 rounded-xl transition-colors shadow-md flex items-center justify-center gap-2.5 text-base">
+              <i data-lucide="send" class="w-5 h-5"></i>
+              Enviar solicitud
+            </button>
+            <p class="text-arctic-400 text-xs text-center">Te respondemos en menos de 2 horas. Sin compromiso.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ────────────────────────────────────────────────── -->
+  <footer class="bg-arctic-900 text-arctic-400 py-10">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
+      <div class="flex items-center gap-2 font-display font-bold text-white text-lg">
+        <span>❄️</span> ArcticClima
+      </div>
+      <p>© 2025 ArcticClima. Todos los derechos reservados.</p>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-white transition-colors">Privacidad</a>
+        <a href="#" class="hover:text-white transition-colors">Términos</a>
+        <a href="#contacto" class="hover:text-white transition-colors">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp button -->
+  <a href="https://wa.me/5491100000000?text=Hola!%20Quiero%20un%20presupuesto%20para%20aire%20acondicionado."
+     target="_blank"
+     class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-emerald-500 hover:bg-emerald-600 rounded-full shadow-2xl flex items-center justify-center transition-transform hover:scale-110"
+     title="Escribinos por WhatsApp">
+    <svg class="w-7 h-7 fill-white" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.549 4.107 1.51 5.841L.057 23.852a.5.5 0 0 0 .609.627l6.202-1.625A11.946 11.946 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.819 9.819 0 0 1-5.002-1.37l-.359-.213-3.722.976.993-3.63-.234-.372A9.818 9.818 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/>
+    </svg>
+  </a>
+
+  <script>
+    // Init Lucide icons
+    lucide.createIcons();
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
